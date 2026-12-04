@@ -1,7 +1,5 @@
 import asyncio
 import traceback
-import win32api
-import win32con
 import atexit
 import sys
 import nest_asyncio
@@ -38,16 +36,6 @@ def terminate_archipelago():
         archipelago_process.wait()
         archipelago_process = None
 
-def on_close_event(ctrl_type):
-    if ctrl_type == win32con.CTRL_CLOSE_EVENT:
-        print("Window is being closed. Running cleanup...")
-        handle_exit()
-        with open("log.txt", "a") as f:
-            f.write("Window closed by user.\n")
-        return True
-    return False    
-
-win32api.SetConsoleCtrlHandler(on_close_event, True)
 atexit.register(lambda: print("Program exited normally."))
 
 # Establish connection at program start
@@ -55,6 +43,7 @@ async def run():
     global pishock_client
     retry_delay = 5
     from websocket2 import PiShockClient  # Import here to avoid circular imports
+
     pishock_client = PiShockClient()
     await pishock_client.connect()
     while True:
@@ -70,13 +59,31 @@ async def run():
             print(f"Connection failed: {ex} {type(ex)}, retrying in {retry_delay} seconds.")
             await asyncio.sleep(retry_delay)
             retry_delay = min(retry_delay * 2, 600)
-    
+
+try:
+    import win32api
+    import win32con
+except ImportError:
+    pass # On other platforms, doing this on KeyboardInterrupt should be enough.
+else:
+    def on_close_event(ctrl_type):
+        if ctrl_type == win32con.CTRL_CLOSE_EVENT:
+            print("Window is being closed. Running cleanup...")
+            handle_exit()
+            with open("log.txt", "a") as f:
+                f.write("Window closed by user.\n")
+            return True
+        return False
+
+    win32api.SetConsoleCtrlHandler(on_close_event, True)
+
 
 if __name__ == "__main__":
     try:
         asyncio.run(run())
     except KeyboardInterrupt:
         print("Caught KeyboardInterrupt. Exiting...")
+        terminate_archipelago()
         sys.exit(0)
     except arc_connect.ArchipelagoConnectionRefused:
         pause_then_exit(1)
