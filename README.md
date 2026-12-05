@@ -1,6 +1,6 @@
 # Archipelago + PiShock Integration
 
-This program allows you to integrate [PiShock](https://pishock.com) devices with the [Archipelago Randomizer](https://archipelago.gg), enabling in-game events like deathlink or item/trap collection to trigger your PiShock devices (such as for vibration, beeping, or general activation).
+This program allows you to integrate [PiShock](https://pishock.com) and [OpenShock](https://openshock.org) devices with the [Archipelago Randomizer](https://archipelago.gg), enabling in-game events like deathlink or item/trap collection to trigger your device (such as for vibration, beeping, or general activation).
 
 ## Important Rules
 
@@ -47,17 +47,26 @@ pishock:
 
 You can find these on your [PiShock dashboard](https://pishock.com/#/login).
 
+### `OpenShock`
+
+Your [OpenShock API token key](https://openshock.app/settings/api-tokens) and the [Hub ID](https://openshock.app/hubs) (click the 3 dot menu and then "Copy ID").
+```yaml
+openshock:
+  api_key: YourAPIToken
+  hub_id: YourHubID
+```
+
 ---
 
 ### `devices`
 
-Define each PiShock-compatible device you want to use.  (`pishock_config.yaml`)
+Define each PiShock or OpenShock device you want to use.  (`pishock_config.yaml`)
 
 ```yaml
 device_profiles:
   Device_1: # Device name can be anything you want       
-    device_id: 12345        # this is the id of your PiShock device
-    share_code: ShareCode   # this is the sharecode of The same PiShock device
+    device_id: 12345        # this is the id of your PiShock or OpenShock device.
+    share_code: ShareCode   # this is the sharecode of The same PiShock device. Not used for OpenShock.
 # just copy the block under for every device profile you want, but dont forget the spaces.
   Device_2:
     name: Device_name        
