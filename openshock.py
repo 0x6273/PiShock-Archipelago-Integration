@@ -105,8 +105,8 @@ class OpenShockLiveControl:
         self.iter = aiter(connection)
         self.sock = await anext(self.iter)
 
-        asyncio.get_running_loop().create_task(self._receive_loop(), eager_start=False)
-        asyncio.get_running_loop().create_task(self._update_loop(), eager_start=False)
+        asyncio.get_running_loop().create_task(self._receive_loop())
+        asyncio.get_running_loop().create_task(self._update_loop())
 
     async def _receive_loop(self):
         while True:
