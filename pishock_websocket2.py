@@ -5,7 +5,7 @@ from dataclasses import dataclass, asdict
 from typing import List, Optional
 import settings
 from utils import PiShockAuthError
-from base_client import BaseShockerClient
+from client_base import BaseShockerClient
 
 @dataclass
 class PublishLogData:
@@ -40,7 +40,7 @@ class PiShockClient(BaseShockerClient):
         self.ws_url = (
             f"wss://broker.pishock.com/v2?"
             f"Username={settings.pishock_name}"
-            f"&ApiKey={settings.api_key}"
+            f"&ApiKey={settings.pishock_api_key}"
         )
         self.ws = None
         self._lock = asyncio.Lock()
@@ -127,7 +127,7 @@ class PiShockClient(BaseShockerClient):
             )
 
             publish_commands.append(PublishCommand(
-                Target=f"c{settings.pishock_share_client_ids.get(share_code, settings.hub_client_id)}-sops-{share_code}", #maybe -ops for owneer accounts?
+                Target=f"c{settings.pishock_share_client_ids.get(share_code, settings.pishock_hub_client_id)}-sops-{share_code}", #maybe -ops for owneer accounts?
                 Body=body
             ))
 

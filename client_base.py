@@ -1,34 +1,5 @@
-from dataclasses import dataclass, asdict
-from typing import List, Optional
+import asyncio
 import settings
-
-@dataclass
-class PublishLogData:
-    u: int
-    ty: str
-    w: bool
-    h: bool
-    o: str
-
-@dataclass
-class PublishCommandBody:
-    id: int
-    m: str
-    i: int
-    d: int
-    r: bool
-    l: PublishLogData
-
-@dataclass
-class PublishCommand:
-    Target: str
-    Body: PublishCommandBody
-
-@dataclass
-class Command:
-    Operation: str
-    Targets: Optional[List[str]]
-    PublishCommands: List[PublishCommand]
 
 class BaseShockerClient:
     async def connect(self, retry_interval=5):

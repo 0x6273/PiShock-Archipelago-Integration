@@ -28,6 +28,7 @@ device_profiles:
     share_code: ShareCode
     
 # Activation profiles. Intensity is percentage (1-100) and duration is in milliseconds.
+# mode is what the device does: 0 = activation, 1 = vibrate, 2 = beep
 activation_profiles:
   Activation_1:
     mode: 0
@@ -46,6 +47,7 @@ DEFAULT_ARCHIPELAGO_CONFIG = """# This is the configuration file for the program
 # You can optionally specify custom activation profiles here. 
 # Any you specify here that have the same name as in pishock_config.yaml
 # will take precedence over the ones in pishock_config.yaml.
+# mode is what the device does: 0 = activation, 1 = vibrate, 2 = beep
 activation_profiles:
   Activation_1:
     mode: 0
@@ -289,20 +291,22 @@ def validate_pishock_config(doc):
     openshock = False
 
     # --- pishock ---
-    try:
-        validate_pishock_api_config(doc)
-    except ValueError as e:
-        print(e)
-    else:
-        pishock = True
+    if "pishock" in doc:
+        try:
+            validate_pishock_api_config(doc)
+        except ValueError as e:
+            print(e)
+        else:
+            pishock = True
 
     # --- openshock ---
-    try:
-        validate_openshock_api_config(doc)
-    except ValueError as e:
-        print(e)
-    else:
-        openshock = True
+    if "openshock" in doc:
+        try:
+            validate_openshock_api_config(doc)
+        except ValueError as e:
+            print(e)
+        else:
+            openshock = True
 
     if not (pishock or openshock):
         raise ValueError("Invalid configuration: either PiShock or OpenShock must be configured.")

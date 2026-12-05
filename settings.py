@@ -108,7 +108,7 @@ def pishock_fetch_user_id() -> str:
 if backends["pishock"]:
     PISHOCK_USERID = pishock_fetch_user_id()
 
-def fetch_share_client_ids() -> dict:
+def pishock_fetch_share_client_ids() -> dict:
     try:
         resp = requests.get(
             "https://api.pishock.com/Share/GetShared",
